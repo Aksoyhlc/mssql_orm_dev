@@ -27,8 +27,8 @@ dependencies:
   dart_style: ^3.1.13
   glob: ^2.2.0
   meta: ^1.15.0
-  mssql_native: '>=1.0.0 <2.0.0'
-  mssql_orm: '>=1.0.0 <2.0.0'
+  mssql_native: '>=1.0.1 <2.0.0'
+  mssql_orm: '>=1.0.1 <2.0.0'
   path: ^1.9.1
   pub_semver: ^2.2.1
   yaml: ^3.1.4

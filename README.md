@@ -46,10 +46,10 @@ the output directory are left alone.
 
 ```yaml
 dependencies:
-  mssql_native: ^1.0.0
-  mssql_orm: ^1.0.0
+  mssql_native: ^1.0.1
+  mssql_orm: ^1.0.1
 dev_dependencies:
-  mssql_orm_dev: ^1.0.0
+  mssql_orm_dev: ^1.0.1
 ```
 
 The generator is a separate package from the runtime for one reason: a `bin/`
