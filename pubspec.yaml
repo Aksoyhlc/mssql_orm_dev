@@ -1,6 +1,6 @@
 name: mssql_orm_dev
 description: Generates AppDatabase, typed table queries and custom-SQL reports from a SQL Server schema, for mssql_orm.
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/Aksoyhlc/mssql_orm_dev
 repository: https://github.com/Aksoyhlc/mssql_orm_dev
 issue_tracker: https://github.com/Aksoyhlc/mssql_orm_dev/issues

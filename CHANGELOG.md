@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+* No functional changes; released with mssql_native and mssql_orm 1.0.1.
+
 ## 1.0.0
 
 * Require mssql_native and mssql_orm 1.0.0.
