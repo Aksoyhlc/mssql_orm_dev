@@ -137,7 +137,8 @@ Future<void> main(List<String> arguments) async {
   stdout.writeln(
     'Next: export MSSQL_CONNECTION_STRING, then run '
     'dart run mssql_orm_dev:snapshot and '
-    'dart run mssql_orm_dev:generate. If the connection explicitly '
-    'uses TLS, also configure MSSQL_TLS_CA or MSSQL_TLS_SYSTEM=1.',
+    'dart run mssql_orm_dev:generate. Connections are encrypted '
+    'by default: also set MSSQL_TLS_CA, MSSQL_TLS_SYSTEM=1 or, for a local '
+    'server, MSSQL_TLS_INSECURE=1.',
   );
 }

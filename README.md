@@ -46,10 +46,10 @@ the output directory are left alone.
 
 ```yaml
 dependencies:
-  mssql_native: ^0.1.1
-  mssql_orm: ^0.1.1
+  mssql_native: ^1.0.0
+  mssql_orm: ^1.0.0
 dev_dependencies:
-  mssql_orm_dev: ^0.1.1
+  mssql_orm_dev: ^1.0.0
 ```
 
 The generator is a separate package from the runtime for one reason: a `bin/`
@@ -63,6 +63,7 @@ formatter it needs stay out of your application's dependency graph.
 dart run mssql_orm_dev:init
 dart run mssql_orm_dev:doctor
 export MSSQL_CONNECTION_STRING='Server=localhost;Database=app;User Id=sa;Password=…;'
+export MSSQL_TLS_CA=/path/ca.pem   # or MSSQL_TLS_INSECURE=1 for a local server
 dart run mssql_orm_dev:snapshot
 dart run mssql_orm_dev:generate
 ```
@@ -207,7 +208,7 @@ taking effect without saying so:
   `scaffold: ture` stops the run instead of meaning `false`.
 
 Connection values can come from the environment with `env:NAME`. Encryption
-defaults to `off` and is set with `connection.encrypt`, which takes `off`,
+defaults to `require` and is set with `connection.encrypt`, which takes `off`,
 `request`, `require` or `strict`. Certificate trust is process-wide in
 FreeTDS, so `connection.trust_server_certificate` is refused here; the CLI
 reads `MSSQL_TLS_CA`, `MSSQL_TLS_SYSTEM` or `MSSQL_TLS_INSECURE` for its own

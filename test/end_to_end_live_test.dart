@@ -122,6 +122,46 @@ Future<void> main() async {
   print('SOFT ${await customers.count()} '
       '${await CustomersRepository(connection).withTrashed().count()}');
 
+  OrdersRowBaseCreate order(String code, {int customerId = 0}) =>
+      OrdersRowBaseCreate(
+        customerId: customerId,
+        code: code,
+        total: '10.0000',
+        isOpen: true,
+      );
+
+  final parent = await db.customers.createGraph(
+    const CustomersRowBaseCreate(name: 'Graph'),
+    orders: <OrdersRowBaseCreate>[order('G-1'), order('G-2', customerId: 9)],
+  );
+  final children = await db.orders
+      .where((o) => o.customerId.eq(parent.id))
+      .orderBy((o) => [o.id.asc()])
+      .get();
+  print('GRAPH_CHILDREN ${children.map((o) => o.code).join(",")}');
+
+  final child = await db.orders.createGraph(
+    order('G-3'),
+    customer: const CustomersRowBaseCreate(name: 'Graph parent'),
+  );
+  print('GRAPH_PARENT '
+      '${(await db.customers.getById(child.customerId)).name}');
+
+  final many = await db.orders.createMany(<OrdersRowBaseCreate>[
+    order('M-1', customerId: parent.id),
+    order('M-2', customerId: parent.id),
+  ]);
+  print('MANY ${many.rows.map((o) => o.code).join(",")}');
+
+  final updated = await db.orders.updateMany(<int, OrdersRowBasePatch>{
+    many.rows.first.id: const OrdersRowBasePatch(code: Field.value('M-9')),
+    many.rows.last.id: const OrdersRowBasePatch(isOpen: Field.value(false)),
+  }, expectAffected: 2);
+  final first = await db.orders.getById(many.rows.first.id);
+  final last = await db.orders.getById(many.rows.last.id);
+  print('PATCHED $updated ${first.code},${first.isOpen} '
+      '${last.code},${last.isOpen}');
+
   await connection.close();
 }
 ''';
@@ -374,6 +414,10 @@ decimal_mode: text
         expect(out, contains('FILTER 2'));
         expect(out, contains('TYPED Ali Yilmaz=225.5000'));
         expect(out, contains('SOFT 1 2'));
+        expect(out, contains('GRAPH_CHILDREN G-1,G-2'));
+        expect(out, contains('GRAPH_PARENT Graph parent'));
+        expect(out, contains('MANY M-1,M-2'));
+        expect(out, contains('PATCHED 2 M-9,true M-2,false'));
       },
       timeout: const Timeout(Duration(minutes: 3)),
       skip: liveSkip,

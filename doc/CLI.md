@@ -108,5 +108,5 @@ in [GENERATION.md](GENERATION.md).
 | `MSSQL_TLS_INSECURE` | Encrypt without certificate verification |
 
 Configuration may also reference individual connection values through its
-supported environment syntax. These TLS variables are optional because
-connection encryption defaults to `off`. Do not commit secrets into YAML.
+supported environment syntax. Connections default to `require`, so
+one of the TLS variables is needed unless `connection.encrypt` is `off`. Do not commit secrets into YAML.

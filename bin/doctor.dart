@@ -189,7 +189,7 @@ void _connectionConfig(List<_Finding> findings, GeneratorConfig config) {
       const _Finding(
         true,
         'encryption',
-        'connection.encryption is off (plaintext default).',
+        'connection.encrypt is off: the session is plaintext.',
       ),
     );
   } else {
@@ -197,7 +197,7 @@ void _connectionConfig(List<_Finding> findings, GeneratorConfig config) {
       _Finding(
         true,
         'encryption',
-        'connection.encryption is ${config.connection.encryption.name}. '
+        'connection.encrypt is ${config.connection.encryption.name}. '
             '${cliTlsHint()}',
       ),
     );

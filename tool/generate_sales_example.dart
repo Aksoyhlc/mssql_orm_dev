@@ -4,6 +4,7 @@ import 'package:mssql_native/mssql_native.dart';
 import 'package:mssql_orm/schema.dart';
 import 'package:mssql_orm_dev/src/config.dart';
 import 'package:mssql_orm_dev/src/generator.dart';
+import 'package:mssql_orm_dev/src/version.dart';
 import 'package:path/path.dart' as p;
 
 /// Regenerates `mssql_orm/example/db/{generated,models,extensions}`
@@ -86,7 +87,7 @@ Future<void> main() async {
   File(config.snapshotPath).writeAsStringSync('${snapshot.toJsonText()}\n');
   final result = await Generator(
     config,
-    version: '0.1.0',
+    version: generatorVersion,
   ).run(tables: salesTables);
   stdout.writeln(
     'wrote ${result.written.length}, scaffolded ${result.scaffolded.length}, '

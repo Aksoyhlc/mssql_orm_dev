@@ -31,5 +31,5 @@ bool _flag(String name) {
 String cliTlsHint() =>
     'Encrypted connections need process-wide trust: set MSSQL_TLS_CA to a '
     'PEM bundle, MSSQL_TLS_SYSTEM=1 for OpenSSL default paths, or '
-    'MSSQL_TLS_INSECURE=1 to encrypt without verifying. Plaintext is the '
-    'default (connection.encryption: off).';
+    'MSSQL_TLS_INSECURE=1 to encrypt without verifying. Encryption is on by '
+    'default; connection.encrypt: off connects in plaintext.';

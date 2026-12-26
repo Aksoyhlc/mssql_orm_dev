@@ -412,7 +412,7 @@ class GeneratorConfig {
     // file asking for an encrypted session must not produce a plaintext one.
     MssqlEncryption readEncryption() {
       final raw = connectionMap['encrypt'];
-      if (raw == null) return MssqlEncryption.off;
+      if (raw == null) return MssqlDefaults.encryption;
       final text = _resolveSecret(
         'encrypt',
         raw.toString(),

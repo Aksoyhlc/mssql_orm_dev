@@ -49,7 +49,7 @@ Defaults in brackets.
 
 | Key                    | Meaning |
 |------------------------|---|
-| `connection`           | `from: env:NAME` (ADO-style string), or split keys `host`, `port`, `database`, `user`, `password`, `encrypt`, each accepting `env:NAME`. `encrypt` is `off` (default), `request`, `require` or `strict`. `trust_server_certificate` is refused: FreeTDS decides certificate trust once per process, through `MssqlRuntime.initialize(tls: ...)` in the application. |
+| `connection`           | `from: env:NAME` (ADO-style string), or split keys `host`, `port`, `database`, `user`, `password`, `encrypt`, each accepting `env:NAME`. `encrypt` is `require` (default), `strict`, `request` or `off`. `trust_server_certificate` is refused: FreeTDS decides certificate trust once per process, through `MssqlRuntime.initialize(tls: ...)` in the application. |
 | `output`               | `lib/db/generated` — replaced on generation |
 | `models_output`        | `lib/db/models` — scaffolds, created once |
 | `extensions_output`    | `lib/db/extensions` — scope scaffolds, created once |

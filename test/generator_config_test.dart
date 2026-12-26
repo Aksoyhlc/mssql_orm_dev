@@ -509,8 +509,8 @@ exclude_relations: ['dbo.Orders.auditTrail']
 
 void mainStrictConfig() {
   group('connection.encrypt', () {
-    test('off by default, which is what it always silently was', () {
-      expect(parse(_connection).connection.encryption, MssqlEncryption.off);
+    test('require by default, like the driver', () {
+      expect(parse(_connection).connection.encryption, MssqlEncryption.require);
     });
 
     test('is actually applied', () {

@@ -102,14 +102,15 @@ requires an explicit read-only declaration.
 ## TLS and native runtime
 
 Live commands initialize `mssql_native` once per process. Connections are
-plaintext by default. When an encrypted mode is selected, trust selection is:
+encrypted by default. Trust selection is:
 
 1. `MSSQL_TLS_INSECURE` when true
 2. `MSSQL_TLS_CA` when set
 3. system trust when `MSSQL_TLS_SYSTEM` is true
-4. no TLS trust configuration when none of those variables is set
+4. no TLS trust configuration when none of those variables is set, which makes
+   an encrypted connection fail
 
-`connection.encryption: require` or `strict` opts into TLS. Connection
+`connection.encrypt: off` opts out of TLS. Connection
 secrets are resolved for live commands but are not printed or stored in
 snapshots.
 
