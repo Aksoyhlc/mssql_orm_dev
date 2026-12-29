@@ -72,6 +72,8 @@ Read `bin/` when exact exit behavior matters.
   verification.
 - Keep generator and ORM runtime API contract versions aligned; reject output
   that targets an unsupported contract.
-- Configure process-wide TLS trust before live encrypted commands and keep
-  passwords and connection strings out of output, snapshots, and logs.
+- Live commands encrypt by default and need one variable: `MSSQL_TLS_INSECURE=1`
+  when no certificate is installed on the server and the network is trusted,
+  otherwise `MSSQL_TLS_CA=/path/ca.pem`.
+- Keep passwords and connection strings out of output, snapshots, and logs.
 - Inspect actual generated output instead of inferring names from table names.
